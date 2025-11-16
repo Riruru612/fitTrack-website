@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrack Pro - Activity Log</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/activity.css">
+</head>
+<body>
+   
+    <div class="background-animation">
+        <div class="background-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+        </div>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <h1>FitTrack <span>Pro</span></h1>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Overview</a>
+                <a href="activity.html" class="nav-link active">Activity</a>
+                <a href="meal.html" class="nav-link">Meal Planner</a>
+                <a href="insights.html" class="nav-link">Insights</a>
+            </nav>
+            <div class="user-info">
+                <div class="notification-bell">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-count">3</span>
+                </div>
+                <div class="live-time" id="current-time">00:00:00</div>
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face" alt="User">
+                    </div>
+                    <div class="user-details">
+                        <span class="user-name">Alex Morgan</span>
+                        <span class="user-status">Premium Member</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="page-header animate-card">
+                <h2>Activity Log</h2>
+                <p>Track and manage your daily activities</p>
+            </div>
+
+            <div class="activity-controls animate-card">
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">All Activities</button>
+                    <button class="filter-btn" data-filter="morning">Morning</button>
+                    <button class="filter-btn" data-filter="afternoon">Afternoon</button>
+                    <button class="filter-btn" data-filter="evening">Evening</button>
+                </div>
+                <button class="btn btn-primary" id="add-activity-btn">
+                    <i class="fas fa-plus"></i> Add Activity
+                </button>
+            </div>
+
+           
+            <div class="activity-stats">
+                <div class="stat-card animate-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Total Time</h3>
+                        <p class="stat-value">2.5 <span>hours</span></p>
+                    </div>
+                </div>
+                <div class="stat-card animate-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Calories Burned</h3>
+                        <p class="stat-value">1,250 <span>cal</span></p>
+                    </div>
+                </div>
+                <div class="stat-card animate-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-running"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Activities</h3>
+                        <p class="stat-value">8 <span>today</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="activities-list" id="activities-list">
+               
+            </div>
+        </main>
+    </div>
+
+  
+    <div class="modal" id="add-activity-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Add New Activity</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="activity-form">
+                <div class="form-group">
+                    <label for="activity-name" class="form-label">Activity Name</label>
+                    <input type="text" id="activity-name" class="form-control" placeholder="e.g., Running, Yoga, Cycling">
+                    <div class="error-message" id="name-error">Please enter an activity name</div>
+                </div>
+                <div class="form-group">
+                    <label for="activity-duration" class="form-label">Duration (minutes)</label>
+                    <input type="number" id="activity-duration" class="form-control" placeholder="e.g., 30">
+                    <div class="error-message" id="duration-error">Please enter a valid duration</div>
+                </div>
+                <div class="form-group">
+                    <label for="activity-calories" class="form-label">Calories Burned</label>
+                    <input type="number" id="activity-calories" class="form-control" placeholder="e.g., 250">
+                    <div class="error-message" id="calories-error">Please enter calories burned</div>
+                </div>
+                <div class="form-group">
+                    <label for="activity-time" class="form-label">Time of Day</label>
+                    <select id="activity-time" class="form-control">
+                        <option value="morning">Morning</option>
+                        <option value="afternoon">Afternoon</option>
+                        <option value="evening">Evening</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Add Activity</button>
+            </form>
+        </div>
+    </div>
+
+   
+    <div class="modal" id="success-modal">
+        <div class="modal-content">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3 class="modal-title text-center">Activity Added Successfully!</h3>
+            <p class="text-center">Your activity has been logged and will appear in your activity list.</p>
+            <div class="text-center">
+                <button class="btn btn-primary" id="close-success-modal">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/activity.js"></script>
+</body>
+</html>

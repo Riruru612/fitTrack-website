@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrack Pro - Insights & Summary</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/insights.css">
+</head>
+<body>
+
+    <div class="background-animation">
+        <div class="background-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+        </div>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <h1>FitTrack <span>Pro</span></h1>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Overview</a>
+                <a href="activity.html" class="nav-link">Activity</a>
+                <a href="meal.html" class="nav-link">Meal Planner</a>
+                <a href="insights.html" class="nav-link active">Insights</a>
+            </nav>
+            <div class="user-info">
+                <div class="notification-bell">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-count">1</span>
+                </div>
+                <div class="live-time" id="current-time">00:00:00</div>
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face" alt="User">
+                    </div>
+                    <div class="user-details">
+                        <span class="user-name">Alex Morgan</span>
+                        <span class="user-status">Premium Member</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="page-header animate-card">
+                <h2>Insights & Summary</h2>
+                <p>Analyze your fitness progress and trends</p>
+            </div>
+
+            <div class="insights-actions animate-card">
+                <button class="btn btn-primary" id="download-summary">
+                    <i class="fas fa-download"></i> Download Summary
+                </button>
+                <button class="btn btn-danger" id="reset-dashboard">
+                    <i class="fas fa-redo"></i> Reset Dashboard
+                </button>
+            </div>
+
+           
+            <div class="performance-metrics">
+                <div class="metric-large animate-card">
+                    <div class="metric-header">
+                        <h3>Weekly Performance</h3>
+                        <span class="metric-trend positive">+15%</span>
+                    </div>
+                    <div class="metric-value">85%</div>
+                    <div class="metric-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 85%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="metric-large animate-card">
+                    <div class="metric-header">
+                        <h3>Goal Completion</h3>
+                        <span class="metric-trend positive">+8%</span>
+                    </div>
+                    <div class="metric-value">92%</div>
+                    <div class="metric-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 92%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="insights-grid">
+                <div class="insight-card animate-card">
+                    <h3>Weekly Activities</h3>
+                    <div class="chart-container">
+                        <div class="bar-chart" id="activity-chart">
+                           
+                        </div>
+                    </div>
+                </div>
+
+                <div class="insight-card animate-card">
+                    <h3>Weekly Calorie Intake</h3>
+                    <div class="chart-container">
+                        <div class="bar-chart" id="calorie-chart">
+                           
+                        </div>
+                    </div>
+                </div>
+
+                <div class="insight-card full-width animate-card">
+                    <h3>Weekly Summary</h3>
+                    <div class="summary-stats">
+                        <div class="summary-stat">
+                            <div class="stat-icon">
+                                <i class="fas fa-walking"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h4>Total Steps</h4>
+                                <p class="stat-value">58,420</p>
+                                <p class="stat-change positive">+12% from last week</p>
+                            </div>
+                        </div>
+                        <div class="summary-stat">
+                            <div class="stat-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h4>Active Minutes</h4>
+                                <p class="stat-value">315 min</p>
+                                <p class="stat-change positive">+8% from last week</p>
+                            </div>
+                        </div>
+                        <div class="summary-stat">
+                            <div class="stat-icon">
+                                <i class="fas fa-fire"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h4>Calories Burned</h4>
+                                <p class="stat-value">3,250</p>
+                                <p class="stat-change positive">+15% from last week</p>
+                            </div>
+                        </div>
+                        <div class="summary-stat">
+                            <div class="stat-icon">
+                                <i class="fas fa-dumbbell"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h4>Workouts Completed</h4>
+                                <p class="stat-value">12</p>
+                                <p class="stat-change positive">+2 from last week</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    
+    <div class="modal" id="reset-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Reset Dashboard</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <p>Are you sure you want to reset all dashboard data? This action cannot be undone.</p>
+            <div class="modal-actions">
+                <button class="btn btn-outline" id="cancel-reset">Cancel</button>
+                <button class="btn btn-danger" id="confirm-reset">Reset Dashboard</button>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="modal" id="download-modal">
+        <div class="modal-content">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3 class="modal-title text-center">Summary Downloaded!</h3>
+            <p class="text-center">Your fitness summary has been successfully downloaded.</p>
+            <div class="text-center">
+                <button class="btn btn-primary" id="close-download-modal">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/insights.js"></script>
+</body>
+</html>

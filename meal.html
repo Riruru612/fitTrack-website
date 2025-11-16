@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrack Pro - Meal Planner</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/meal.css">
+</head>
+<body>
+    <div class="background-animation">
+        <div class="background-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+        </div>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <h1>FitTrack <span>Pro</span></h1>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Overview</a>
+                <a href="activity.html" class="nav-link">Activity</a>
+                <a href="meal.html" class="nav-link active">Meal Planner</a>
+                <a href="insights.html" class="nav-link">Insights</a>
+            </nav>
+            <div class="user-info">
+                <div class="notification-bell">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-count">2</span>
+                </div>
+                <div class="live-time" id="current-time">00:00:00</div>
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face" alt="User">
+                    </div>
+                    <div class="user-details">
+                        <span class="user-name">Alex Morgan</span>
+                        <span class="user-status">Premium Member</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="page-header animate-card">
+                <h2>Meal Planner</h2>
+                <p>Plan your meals and track your daily calorie intake</p>
+            </div>
+
+            <div class="calorie-summary animate-card">
+                <div class="calorie-card">
+                    <h3>Total Calories</h3>
+                    <p class="calorie-value" id="total-calories">0</p>
+                    <p class="calorie-goal">Goal: 2000 kcal</p>
+                </div>
+                <div class="calorie-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="calorie-progress-fill"></div>
+                    </div>
+                    <p class="progress-text" id="calorie-progress-text">0% of daily goal</p>
+                </div>
+            </div>
+
+
+            <div class="nutrition-overview">
+                <div class="nutrition-card animate-card">
+                    <div class="nutrition-icon">
+                        <i class="fas fa-bread-slice"></i>
+                    </div>
+                    <div class="nutrition-info">
+                        <h4>Carbs</h4>
+                        <p class="nutrition-value">45%</p>
+                        <p class="nutrition-amount">225g</p>
+                    </div>
+                </div>
+                <div class="nutrition-card animate-card">
+                    <div class="nutrition-icon">
+                        <i class="fas fa-drumstick-bite"></i>
+                    </div>
+                    <div class="nutrition-info">
+                        <h4>Protein</h4>
+                        <p class="nutrition-value">30%</p>
+                        <p class="nutrition-amount">150g</p>
+                    </div>
+                </div>
+                <div class="nutrition-card animate-card">
+                    <div class="nutrition-icon">
+                        <i class="fas fa-oil-can"></i>
+                    </div>
+                    <div class="nutrition-info">
+                        <h4>Fats</h4>
+                        <p class="nutrition-value">25%</p>
+                        <p class="nutrition-amount">55g</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="meals-container">
+                <div class="meal-section animate-card">
+                    <h3 class="meal-title">
+                        <i class="fas fa-sun"></i> Breakfast
+                        <span class="meal-calories">460 kcal</span>
+                    </h3>
+                    <div class="meal-items" id="breakfast-items">
+                       
+                    </div>
+                    <button class="btn btn-outline add-meal-btn" data-meal="breakfast">
+                        <i class="fas fa-plus"></i> Add Item
+                    </button>
+                </div>
+
+                <div class="meal-section animate-card">
+                    <h3 class="meal-title">
+                        <i class="fas fa-sun"></i> Lunch
+                        <span class="meal-calories">650 kcal</span>
+                    </h3>
+                    <div class="meal-items" id="lunch-items">
+
+                    </div>
+                    <button class="btn btn-outline add-meal-btn" data-meal="lunch">
+                        <i class="fas fa-plus"></i> Add Item
+                    </button>
+                </div>
+
+                <div class="meal-section animate-card">
+                    <h3 class="meal-title">
+                        <i class="fas fa-moon"></i> Dinner
+                        <span class="meal-calories">720 kcal</span>
+                    </h3>
+                    <div class="meal-items" id="dinner-items">
+                    </div>
+                    <button class="btn btn-outline add-meal-btn" data-meal="dinner">
+                        <i class="fas fa-plus"></i> Add Item
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    
+    <div class="modal" id="add-meal-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Add Meal Item</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="meal-form">
+                <input type="hidden" id="meal-type">
+                <div class="form-group">
+                    <label for="meal-name" class="form-label">Food Item</label>
+                    <input type="text" id="meal-name" class="form-control" placeholder="e.g., Oatmeal, Chicken Salad">
+                    <div class="error-message" id="meal-name-error">Please enter a food item</div>
+                </div>
+                <div class="form-group">
+                    <label for="meal-calories" class="form-label">Calories</label>
+                    <input type="number" id="meal-calories" class="form-control" placeholder="e.g., 250">
+                    <div class="error-message" id="meal-calories-error">Please enter valid calories</div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Add to Meal</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/meal.js"></script>
+</body>
+</html>

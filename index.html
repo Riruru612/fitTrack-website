@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrack Pro - Daily Wellness Overview</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/wellness.css">
+</head>
+<body>
+    
+    <div class="background-animation">
+        <div class="background-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+        </div>
+    </div>
+
+    <div class="container">
+       
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <h1>FitTrack <span>Pro</span></h1>
+            </div>
+            
+            <nav class="nav">
+                <a href="index.html" class="nav-link active">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="activity.html" class="nav-link">
+                    <i class="fas fa-running"></i>
+                    <span>Activity</span>
+                </a>
+                <a href="meal.html" class="nav-link">
+                    <i class="fas fa-utensils"></i>
+                    <span>Meal Planner</span>
+                </a>
+                <a href="insights.html" class="nav-link">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Insights</span>
+                </a>
+            </nav>
+
+            <div class="user-info">
+                <div class="notification-bell">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-count">3</span>
+                </div>
+                <div class="live-time" id="current-time">00:00:00</div>
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face" alt="User">
+                    </div>
+                    <div class="user-details">
+                        <span class="user-name">Alex</span>
+                        <span class="user-status">Premium Member</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+           
+            <section class="welcome-section">
+                <div class="welcome-content">
+                    <h2>Good Morning! <span class="welcome-emoji"></span></h2>
+                    <p>Ready to crush your fitness goals today? Here's your daily overview.</p>
+                </div>
+                <div class="date-display">
+                    <div class="current-date" id="current-date">Monday, January 1, 2024</div>
+                    <div class="day-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="day-progress-fill"></div>
+                        </div>
+                        <span id="day-progress-text">0% of day completed</span>
+                    </div>
+                </div>
+            </section>
+
+            
+            <section class="stats-grid">
+                <div class="stat-card animate-card">
+                    <div class="stat-header">
+                        <div class="stat-icon">
+                            <i class="fas fa-walking"></i>
+                        </div>
+                        <div class="stat-trend positive">
+                            <i class="fas fa-arrow-up"></i>
+                            12%
+                        </div>
+                    </div>
+                    <h3>Steps</h3>
+                    <div class="progress-circle" id="steps-progress">
+                        <div class="circle-bg"></div>
+                        <div class="circle-progress"></div>
+                        <div class="circle-text">
+                            <span class="progress-value">7,842</span>
+                            <span class="progress-label">/ 10,000</span>
+                        </div>
+                    </div>
+                    <div class="stat-footer">
+                        <span class="stat-change">+842 steps today</span>
+                    </div>
+                </div>
+
+                <div class="stat-card animate-card">
+                    <div class="stat-header">
+                        <div class="stat-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div class="stat-trend positive">
+                            <i class="fas fa-arrow-up"></i>
+                            8%
+                        </div>
+                    </div>
+                    <h3>Calories Burned</h3>
+                    <div class="progress-circle" id="calories-progress">
+                        <div class="circle-bg"></div>
+                        <div class="circle-progress"></div>
+                        <div class="circle-text">
+                            <span class="progress-value">420</span>
+                            <span class="progress-label">/ 500</span>
+                        </div>
+                    </div>
+                    <div class="stat-footer">
+                        <span class="stat-change">45 min workout completed</span>
+                    </div>
+                </div>
+
+                <div class="stat-card animate-card">
+                    <div class="stat-header">
+                        <div class="stat-icon">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                        <div class="stat-trend warning">
+                            <i class="fas fa-exclamation"></i>
+                            Need more
+                        </div>
+                    </div>
+                    <h3>Water Intake</h3>
+                    <div class="progress-circle" id="water-progress">
+                        <div class="circle-bg"></div>
+                        <div class="circle-progress"></div>
+                        <div class="circle-text">
+                            <span class="progress-value">1.8</span>
+                            <span class="progress-label">/ 2.5 L</span>
+                        </div>
+                    </div>
+                    <div class="stat-footer">
+                        <span class="stat-change">700ml to reach goal</span>
+                    </div>
+                </div>
+            </section>
+
+            
+            <section class="additional-stats">
+                <div class="stats-row">
+                    <div class="metric-card animate-card">
+                        <div class="metric-icon heart-rate">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <div class="metric-info">
+                            <h4>Heart Rate</h4>
+                            <p class="metric-value">72 <span>bpm</span></p>
+                            <p class="metric-label">Resting</p>
+                        </div>
+                    </div>
+
+                    <div class="metric-card animate-card">
+                        <div class="metric-icon sleep">
+                            <i class="fas fa-bed"></i>
+                        </div>
+                        <div class="metric-info">
+                            <h4>Sleep</h4>
+                            <p class="metric-value">7h 20m</p>
+                            <p class="metric-label">Last night</p>
+                        </div>
+                    </div>
+
+                    <div class="metric-card animate-card">
+                        <div class="metric-icon active">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div class="metric-info">
+                            <h4>Active Minutes</h4>
+                            <p class="metric-value">45 <span>min</span></p>
+                            <p class="metric-label">Today</p>
+                        </div>
+                    </div>
+
+                    <div class="metric-card animate-card">
+                        <div class="metric-icon distance">
+                            <i class="fas fa-road"></i>
+                        </div>
+                        <div class="metric-info">
+                            <h4>Distance</h4>
+                            <p class="metric-value">5.2 <span>km</span></p>
+                            <p class="metric-label">Today</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            
+            <section class="features-section">
+                <div class="section-header">
+                    <h2>Quick Features</h2>
+                    <p>Access all your fitness tools and trackers in one place</p>
+                </div>
+                
+                <div class="feature-cards">
+                    <div class="feature-card animate-card">
+                        <div class="feature-icon" style="background: var(--gradient-primary);">
+                            <i class="fas fa-running"></i>
+                        </div>
+                        <h3>Activity Tracking</h3>
+                        <p>Log your workouts, track progress, and monitor your daily activity levels with detailed analytics.</p>
+                        <a href="activity.html" class="feature-link">
+                            Track Activity <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <div class="feature-card animate-card">
+                        <div class="feature-icon" style="background: var(--gradient-success);">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <h3>Meal Planning</h3>
+                        <p>Plan your meals, track nutrition, and maintain your diet goals with our smart meal planner.</p>
+                        <a href="meal.html" class="feature-link">
+                            Plan Meals <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <div class="feature-card animate-card">
+                        <div class="feature-icon" style="background: var(--gradient-secondary);">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Progress Insights</h3>
+                        <p>Get detailed insights into your fitness journey with beautiful charts and progress reports.</p>
+                        <a href="insights.html" class="feature-link">
+                            View Insights <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <div class="feature-card animate-card">
+                        <div class="feature-icon" style="background: var(--gradient-danger);">
+                            <i class="fas fa-dumbbell"></i>
+                        </div>
+                        <h3>Workout Plans</h3>
+                        <p>Access personalized workout routines and training plans tailored to your fitness goals.</p>
+                        <a href="#" class="feature-link">
+                            Explore Plans <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="recent-activity">
+                <h3>Recent Activity</h3>
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <div class="activity-icon running">
+                            <i class="fas fa-running"></i>
+                        </div>
+                        <div class="activity-details">
+                            <h4>Morning Run</h4>
+                            <p>30 min • 320 calories burned</p>
+                        </div>
+                        <span class="activity-time">2 hours ago</span>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon yoga">
+                            <i class="fas fa-spa"></i>
+                        </div>
+                        <div class="activity-details">
+                            <h4>Yoga Session</h4>
+                            <p>45 min • 180 calories burned</p>
+                        </div>
+                        <span class="activity-time">4 hours ago</span>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon meal">
+                            <i class="fas fa-apple-alt"></i>
+                        </div>
+                        <div class="activity-details">
+                            <h4>Lunch Logged</h4>
+                            <p>Chicken Salad • 350 calories</p>
+                        </div>
+                        <span class="activity-time">1 hour ago</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/wellness.js"></script>
+</body>
+</html>
